@@ -1,3 +1,6 @@
+;; -*- lexical-binding: t; -*-
+
+
 ;; https://github.com/stsquad/emacs_chrome
 ;; (use-package edit-server
 ;;   :ensure t
@@ -20,11 +23,11 @@
 ;; https://github.com/KarimAziev/chrome-emacs
 ;; https://github.com/KarimAziev/atomic-chrome
 ;; Installed websocket
-(add-to-list 'load-path "~/.emacs.d/atomic-chrome/")
-(require 'atomic-chrome)
-(atomic-chrome-start-server)
+;; (add-to-list 'load-path "~/.emacs.d/atomic-chrome/")
+;; (require 'atomic-chrome)
 (use-package atomic-chrome
   :defer t
+  :
   :init
   (defvar km-atomic-chrome-first-frame-changed nil
     "Non-nil if a frame focus change occurred after Emacs started.
@@ -55,6 +58,7 @@ changes are not applicable."
               (atomic-chrome-start-server)))))))
   (add-function :after after-focus-change-function
                 'km-atomic-chrome-run-server-after-focus-change)
+  (atomic-chrome-start-server)
   ;; :straight (atomic-chrome
   ;;            :type git
   ;;            :flavor nil
