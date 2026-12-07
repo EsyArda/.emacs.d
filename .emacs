@@ -33,44 +33,47 @@
   (completions-detailed t)
   (visible-bell t) ; Alerte visuelle
   (scroll-margin 2) ; Laisser N lignes avant de scroller
-  (column-number-mode t) ; Numéro de colonne
-  (mouse-wheel-scroll-amount '(1 ((shift) . 1))) ; scroll one line at a time
   (scroll-step 1) ; keyboard scroll one line at a time
+  (column-number-mode t) ; Numéro de colonne
+  ;; (mouse-wheel-scroll-amount '(1 ((shift) . 1))) ; scroll one line at a time -> bug C-<wheel> for zoom
   (mouse-yank-at-point t) ; yank at cursor position
   (vc-follow-symlinks t) ;; if visiting a symlink, version control follows it and visits the real file
+  (delete-by-moving-to-trash t) ;; Use the system's trash
+  (indent-tabs-mode nil) ;; Remplace les tabulations par des espaces
+  (ibuffer-human-readable-size t)
+  ;; (treesit-enabled-modes t)
+
+  ;; Save existing clipboard content to the kill ring---useful if you've
+  ;; copied something from an external program and then kill some text
+  ;; in Emacs shortly after. Also, deduplicate kill ring contents.
+  (save-interprogram-paste-before-kill t)
+  (kill-do-not-save-duplicates t)
+  
   (backup-directory-alist `(("." . "~/.saves"))) ;; Fichiers de sauvegarde dans un dossier à part
   (backup-by-copying t) ;; Sauvegardes par copie
   (delete-old-versions t)
   (kept-new-versions 6)
   (kept-old-versions 2)
   (version-control t)
-  (tramp-allow-unsafe-temporary-files t) ;; Accept autosave file on local temporary directory for root owned files over SSH
-  (indent-tabs-mode nil) ;; Remplace les tabulations par des espaces
-  (delete-by-moving-to-trash t) ;; Use the system's trash
-  (ibuffer-human-readable-size t)
-  (treesit-enabled-modes t)
-
+  
   :init
   (repeat-mode 1)
   (tool-bar-mode -1) ; Désactive la avec les icônes d’outils
   (global-hl-line-mode t) ; Surligne la ligne active
-  ;; Minibuffer completion
-  (fido-vertical-mode)
+  (fido-vertical-mode) ;; Minibuffer completion
   (winner-mode)
-  (electric-pair-mode)
+  ;; (electric-pair-mode)
+  (savehist-mode) ; Sauvegarde l'historique du minibuffer
 
-  )
-
-;; Full path in the buffer name
-(setq frame-title-format
-      (list (format "%s %%S: %%j " (system-name))
-            '(buffer-file-name "%f" (dired-directory dired-directory "%b"))))
-
-
-;; https://www.emacswiki.org/emacs/WindMove
-;; Move point from window to window using Shift and the arrow keys
-(when (fboundp 'windmove-default-keybindings)
-  (windmove-default-keybindings))
+  ;; https://www.emacswiki.org/emacs/WindMove
+  ;; Move point from window to window using Shift and the arrow keys
+  (when (fboundp 'windmove-default-keybindings)
+    (windmove-default-keybindings))
+  
+  ;; Full path in the buffer name
+  (setq frame-title-format
+        (list (format "%s %%S: %%j " (system-name))
+              '(buffer-file-name "%f" (dired-directory dired-directory "%b")))))
 
 
 ;; https://stackoverflow.com/a/23691365
@@ -78,6 +81,11 @@
 ;; (require 'python)
 ;; (define-key python-mode-map (kbd "C-c C-c")
 ;; 	    (lambda () (interactive) (python-shell-send-buffer t)))
+
+;; Buffer history length
+;; (setq history-length 10000)
+;; Sauvegarde de l’historique toutes les 5 min
+;; (run-at-time (current-time) 300 'recentf-save-list)
 
 
 ;; Syntax highlighting
@@ -102,10 +110,11 @@
 (use-package org
   :ensure nil
   :defer t
+  :custom
+  (org-startup-truncated nil) ; Réactive le retour à la ligne en org-mode
+  (org-export-backends '(ascii html icalendar latex man md odt))
+  (org-babel-python-command "/usr/bin/python3")
   :config
-  (setq org-startup-truncated nil ; Réactive le retour à la ligne en org-mode
-	org-export-backends '(ascii html icalendar latex man md odt)
-	org-babel-python-command "/usr/bin/python3")
   ;; Allow org-mode to execute languages
   (org-babel-do-load-languages
    'org-babel-load-languages
