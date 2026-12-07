@@ -18,9 +18,12 @@
 ;;;;;;;;;;;;;;;;;;;;
 
 (use-package emacs
-  :ensure nil
   :bind
-  (("C-x C-b" . ibuffer))
+  ("C-x C-b" . ibuffer)
+  ("C-x f" . recentf)
+
+  :config
+  (keymap-global-unset "C-z")
   
   :custom
   (inhibit-startup-screen t) ; Désactive l’écran de démarrage
