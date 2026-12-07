@@ -98,6 +98,28 @@
 (add-to-list 'auto-mode-alist '("\\.jinja\\'" . jinja2-mode))
 (add-to-list 'auto-mode-alist '("\\.env\\'" . shell-script-mode))
 
+;; --------------------
+;; Tramp https://www.gnu.org/software/tramp/#Frequently-Asked-Questions-1
+;; --------------------
+;; Disable version control to avoid delays
+(setq vc-ignore-dir-regexp
+      (format "\\(%s\\)\\|\\(%s\\)"
+              vc-ignore-dir-regexp
+              tramp-file-name-regexp))
+;; If this is too radical, because you want to use version control remotely, trim vc-handled-backends to just those you care about, for example:
+;; (setq vc-handled-backends '(SVN Git))
+;; Disable check for symbolic link validity in dired buffers
+(connection-local-set-profile-variables
+ 'my-dired-profile
+ '((dired-check-symlinks . nil)))
+(connection-local-set-profiles
+ '(:application tramp :machine "remotehost")
+ 'my-dired-profile)
+(setq remote-file-name-inhibit-locks t
+      tramp-use-scp-direct-remote-copying t
+      tramp-allow-unsafe-temporary-files t ;; Accept autosave file on local temporary directory for root owned files over SSH
+      )
+
 
 ;; Which key
 (use-package which-key
