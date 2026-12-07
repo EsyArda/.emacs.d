@@ -146,17 +146,22 @@
 
 
 ;; Auto completion
-;; (use-package company
-;;   :init (global-company-mode 1)
-;;   :config
-;;   (setq company-minimum-prefix-length 2
-;; 	company-idle-delay 0.1)
-;;   ;; Completion with tab
-;;   (add-hook 'after-init-hook 'company-tng-mode))
-(use-package completion-preview
+(use-package company
+  :init (global-company-mode 1)
+  :defer t
+  :custom
+  (company-minimum-prefix-length 2)
+  (company-idle-delay 0.1)
   :config
-  (global-completion-preview-mode t)
-  (setq completion-preview-minimum-symbol-length 2))
+  ;; Completion with tab
+  ;; (add-hook 'after-init-hook 'company-tng-mode)
+  )
+
+;; (use-package completion-preview
+;;   :custom
+;;   (completion-preview-minimum-symbol-length 2)
+;;   :config
+;;   (global-completion-preview-mode t))
 
 
 ;; LSP
