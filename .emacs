@@ -196,11 +196,13 @@
 
 
 ;; Font
+(add-to-list 'default-frame-alist
+             '(font . "Fira Code-11"))
 (use-package ligature
   :hook (after-init . global-ligature-mode)
   :config
   ;; (set-face-attribute 'default nil :height 110) ;; font size
-  (set-frame-font "Fira Code")
+  ;; (set-frame-font "Fira Code")
   ;; Enable the www ligature in every possible major mode
   (ligature-set-ligatures 't '("www"))
   ;; Enable ligatures in programming modes
